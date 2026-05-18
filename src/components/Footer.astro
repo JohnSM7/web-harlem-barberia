@@ -1,0 +1,115 @@
+---
+import { BUSINESS } from "../data/business";
+const year = new Date().getFullYear();
+---
+
+<footer class="relative bg-onyx border-t border-white/10 pt-16 pb-8">
+  <div class="container-fluid">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-12">
+      <div class="md:col-span-5">
+        <img
+          src="/logo.png"
+          alt="Harlem Maestros Barberos"
+          class="block h-16 md:h-20 w-64 md:w-80 object-cover object-center"
+        />
+        <p class="text-silver text-sm mt-6 max-w-sm leading-relaxed">
+          {BUSINESS.description}
+        </p>
+        <div class="mt-6 flex items-center gap-3">
+          <a
+            href={BUSINESS.instagram}
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            class="w-10 h-10 rounded-full border border-white/15 hover:border-champagne flex items-center justify-center text-bone hover:text-champagne transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a
+            href={BUSINESS.tiktok}
+            target="_blank"
+            rel="noopener"
+            aria-label="TikTok"
+            class="w-10 h-10 rounded-full border border-white/15 hover:border-champagne flex items-center justify-center text-bone hover:text-champagne transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/></svg>
+          </a>
+          <a
+            href={BUSINESS.whatsapp}
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            class="w-10 h-10 rounded-full border border-white/15 hover:border-champagne flex items-center justify-center text-bone hover:text-champagne transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.817 11.817 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l.241.383-1.001 3.656 3.749-.998z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="text-[11px] uppercase tracking-[0.3em] text-champagne">
+          Locales
+        </h4>
+        <ul class="mt-5 space-y-5 text-sm">
+          {
+            BUSINESS.locations.map((loc) => (
+              <li>
+                <div class="text-bone font-medium">{loc.name}</div>
+                <div class="text-silver mt-1">
+                  {loc.street}
+                  <br />
+                  {loc.zip} {loc.city}
+                </div>
+                <div class="text-steel text-[11px] uppercase tracking-wider mt-1">
+                  {loc.metro}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h4 class="text-[11px] uppercase tracking-[0.3em] text-champagne">Mapa</h4>
+        <ul class="mt-5 space-y-2 text-sm text-silver">
+          <li><a href="#filosofia" class="hover:text-bone">Filosofía</a></li>
+          <li><a href="#servicios" class="hover:text-bone">Servicios</a></li>
+          <li><a href="#equipo" class="hover:text-bone">Equipo</a></li>
+          <li><a href="#galeria" class="hover:text-bone">Galería</a></li>
+          <li><a href="#opiniones" class="hover:text-bone">Reseñas</a></li>
+          <li><a href="#localizacion" class="hover:text-bone">Localización</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h4 class="text-[11px] uppercase tracking-[0.3em] text-champagne">Contacto</h4>
+        <ul class="mt-5 space-y-3 text-sm text-silver">
+          <li><a href={BUSINESS.phone.href} class="hover:text-bone">{BUSINESS.phone.display}</a></li>
+          <li><a href={BUSINESS.phone.secondaryHref} class="hover:text-bone">{BUSINESS.phone.secondary}</a></li>
+          <li><a href={`mailto:${BUSINESS.email}`} class="hover:text-bone">{BUSINESS.email}</a></li>
+          <li class="pt-2 border-t border-white/5">
+            <div class="text-bone text-xs uppercase tracking-wider">Horario</div>
+            <div class="text-steel text-[12px] mt-1">L–V 09:30–20:30</div>
+            <div class="text-steel text-[12px]">Sáb 09:30–16:00</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-steel uppercase tracking-wider">
+      <div>© {year} {BUSINESS.name}. Todos los derechos reservados.</div>
+      <div class="flex items-center gap-2">
+        <span>Powered by</span>
+        <a
+          href="https://www.tanesolutions.com"
+          target="_blank"
+          rel="noopener"
+          class="text-bone hover:text-champagne transition-colors inline-flex items-center gap-1.5"
+        >
+          tane solutions
+          <span class="text-champagne text-[8px]">✦</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

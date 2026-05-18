@@ -1,0 +1,46 @@
+---
+const items = [
+  "FADE",
+  "NAVAJA",
+  "BARBA",
+  "CABALLERO",
+  "TIJERA",
+  "MAESTROS",
+  "CUZCO · GOYA",
+  "DESDE 2019",
+];
+---
+
+<section
+  data-mood="#0a0a0a"
+  class="relative py-8 md:py-10 border-y border-white/5"
+>
+  <div
+    id="keywords-strip"
+    class="overflow-x-auto"
+    style="scrollbar-width: none; -ms-overflow-style: none;"
+  >
+    <ul
+      class="flex items-center justify-start md:justify-center gap-x-6 md:gap-x-12 px-5 md:px-8 text-condensed text-base md:text-2xl tracking-[0.25em] whitespace-nowrap min-w-max"
+    >
+      {
+        items.map((it, idx) => (
+          <>
+            <li class="silver-gradient">{it}</li>
+            {idx < items.length - 1 && (
+              <li class="text-champagne text-sm" aria-hidden="true">
+                ✦
+              </li>
+            )}
+          </>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  #keywords-strip::-webkit-scrollbar {
+    display: none;
+  }
+</style>

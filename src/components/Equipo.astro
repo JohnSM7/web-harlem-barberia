@@ -1,0 +1,68 @@
+---
+import { TEAM } from "../data/business";
+---
+
+<section
+  id="equipo"
+  data-mood="#0d0d0d"
+  class="relative py-24 md:py-36 overflow-hidden"
+>
+  <div class="container-fluid">
+    <header
+      class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20"
+    >
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.4em] text-champagne">
+          / 04 — Maestros
+        </span>
+        <h2
+          class="reveal-mask text-display text-5xl md:text-7xl mt-5 leading-[0.92]"
+        >
+          Las manos
+          <br />
+          <span class="italic font-normal text-champagne">detrás del corte.</span>
+        </h2>
+      </div>
+      <p class="text-silver max-w-md">
+        Un equipo afilado con técnica clásica, ojo contemporáneo y una manía sana por los detalles invisibles.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+      {
+        TEAM.map((m, idx) => (
+          <article
+            class="fade-up group relative overflow-hidden rounded-sm aspect-[3/4] bg-asphalt"
+            style={`--reveal-delay: ${idx * 90}ms;`}
+          >
+            <img
+              src={m.img}
+              alt={`Retrato de ${m.name}, maestro barbero en Harlem Madrid`}
+              class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div
+              aria-hidden="true"
+              class="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent"
+            />
+            <div class="absolute inset-0 flex flex-col justify-end p-4 md:p-6">
+              <span class="text-[10px] uppercase tracking-[0.3em] text-champagne">
+                {String(idx + 1).padStart(2, "0")} · {m.role}
+              </span>
+              <h3 class="text-display text-3xl md:text-4xl text-bone mt-2 leading-tight">
+                {m.name}
+              </h3>
+              <p class="text-xs text-silver mt-1.5 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
+                {m.specialty}
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              class="absolute top-3 right-3 w-2 h-2 rounded-full bg-emerald-400 opacity-80 ring-2 ring-ink"
+            />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

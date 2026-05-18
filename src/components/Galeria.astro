@@ -1,0 +1,117 @@
+---
+const images = [
+  { src: "/images/work/work-1.jpeg", alt: "Interior con iluminación hexagonal LED en Harlem Maestros Barberos", tall: true },
+  { src: "/images/work/work-3.jpeg", alt: "Fade ejecutivo en proceso por un maestro barbero", tall: false },
+  { src: "/images/work/work-2.jpeg", alt: "Detalle de capa con monograma Harlem", tall: false },
+  { src: "/images/work/work-4.jpeg", alt: "Cliente sentado en la silla barbera durante un corte", tall: false },
+  { src: "/images/work/work-5.jpeg", alt: "Equipo trabajando en simultáneo en la barbería Harlem", tall: true },
+  { src: "/images/work/work-6.jpeg", alt: "Detalle de servicio con productos profesionales", tall: false },
+];
+---
+
+<section
+  id="galeria"
+  data-mood="#050505"
+  class="relative py-24 md:py-36 overflow-hidden"
+>
+  <div class="container-fluid">
+    <header
+      class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16"
+    >
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.4em] text-champagne">
+          / 03 — La casa
+        </span>
+        <h2
+          class="reveal-mask text-display text-5xl md:text-7xl mt-5 leading-[0.92]"
+        >
+          Entre tijera
+          <br />
+          <span class="italic font-normal text-champagne">y atmósfera.</span>
+        </h2>
+      </div>
+      <p class="text-silver max-w-md">
+        Iluminación LED hexagonal, capas con monograma, paredes oscuras y deporte enmarcado. Ven a ver lo que tantos clientes ya cuentan.
+      </p>
+    </header>
+
+    <!-- Asymmetric Bento gallery -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 auto-rows-[160px] md:auto-rows-[200px]">
+      <figure
+        class="fade-up relative overflow-hidden rounded-sm row-span-2 col-span-2 md:col-span-2 group"
+      >
+        <img
+          src={images[0].src}
+          alt={images[0].alt}
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110"
+          loading="lazy"
+        />
+        <figcaption
+          class="absolute bottom-4 left-4 text-[10px] uppercase tracking-[0.3em] text-bone/90 bg-ink/40 backdrop-blur px-3 py-1.5 rounded-full"
+        >
+          Cuzco · sala principal
+        </figcaption>
+      </figure>
+
+      <figure
+        class="fade-up relative overflow-hidden rounded-sm group"
+        style="--reveal-delay: 100ms;"
+      >
+        <img
+          src={images[1].src}
+          alt={images[1].alt}
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure
+        class="fade-up relative overflow-hidden rounded-sm group row-span-2"
+        style="--reveal-delay: 150ms;"
+      >
+        <img
+          src={images[4].src}
+          alt={images[4].alt}
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure
+        class="fade-up relative overflow-hidden rounded-sm group"
+        style="--reveal-delay: 200ms;"
+      >
+        <img
+          src={images[2].src}
+          alt={images[2].alt}
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure
+        class="fade-up relative overflow-hidden rounded-sm col-span-2 group"
+        style="--reveal-delay: 250ms;"
+      >
+        <img
+          src={images[3].src}
+          alt={images[3].alt}
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure
+        class="fade-up relative overflow-hidden rounded-sm group"
+        style="--reveal-delay: 300ms;"
+      >
+        <img
+          src={images[5].src}
+          alt={images[5].alt}
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </div>
+</section>

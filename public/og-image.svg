@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f1ea"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="rgba(201,168,106,0.25)" stroke-width="1.5" fill="none">
+    <polygon points="120,140 200,90 280,140 280,240 200,290 120,240"/>
+    <polygon points="280,140 360,90 440,140 440,240 360,290 280,240"/>
+    <polygon points="920,390 1000,340 1080,390 1080,490 1000,540 920,490"/>
+    <polygon points="760,390 840,340 920,390 920,490 840,540 760,490"/>
+  </g>
+  <text x="600" y="320" text-anchor="middle"
+        font-family="Playfair Display, Georgia, serif" font-weight="900" font-size="170"
+        fill="url(#gold)" letter-spacing="-4">HARLEM</text>
+  <text x="600" y="395" text-anchor="middle"
+        font-family="Bebas Neue, Oswald, sans-serif" font-size="38"
+        fill="#c9a86a" letter-spacing="22">MAESTROS · BARBEROS</text>
+  <text x="600" y="475" text-anchor="middle"
+        font-family="Inter, sans-serif" font-size="22"
+        fill="#b8b8b8" letter-spacing="2">BARBERÍA DE AUTOR · MADRID</text>
+  <text x="600" y="540" text-anchor="middle"
+        font-family="Inter, sans-serif" font-weight="600" font-size="18"
+        fill="#f4f1ea" letter-spacing="6">4.9 ★ GOOGLE  ·  560+ RESEÑAS BOOKSY</text>
+</svg>

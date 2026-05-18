@@ -1,0 +1,221 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${BUSINESS.name} | Barbería de autor en Madrid`,
+  description = `${BUSINESS.description} ${BUSINESS.rating.google}★ con más de ${BUSINESS.rating.googleReviews} reseñas. Reserva online.`,
+  ogImage = "/og-image.svg",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://harlembarberos.com").toString();
+const primary = BUSINESS.locations.find((l) => l.isPrimary)!;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "@id": canonical + "#business",
+  name: BUSINESS.name,
+  alternateName: BUSINESS.shortName,
+  description: BUSINESS.description,
+  image: [
+    new URL("/logo.jpeg", Astro.site ?? "https://harlembarberos.com").toString(),
+    new URL("/images/work/work-1.jpeg", Astro.site ?? "https://harlembarberos.com").toString(),
+  ],
+  url: canonical,
+  telephone: BUSINESS.phone.display,
+  email: BUSINESS.email,
+  priceRange: "€€",
+  currenciesAccepted: "EUR",
+  paymentAccepted: "Cash, Credit Card, Bizum",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: primary.street,
+    addressLocality: primary.city,
+    addressRegion: "Comunidad de Madrid",
+    postalCode: primary.zip,
+    addressCountry: primary.country,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: primary.lat,
+    longitude: primary.lng,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: BUSINESS.hours.weekday.open,
+      closes: BUSINESS.hours.weekday.close,
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: BUSINESS.hours.saturday.open,
+      closes: BUSINESS.hours.saturday.close,
+    },
+  ],
+  sameAs: [BUSINESS.instagram, BUSINESS.tiktok, BUSINESS.booking, BUSINESS.google],
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: BUSINESS.rating.google,
+    reviewCount: BUSINESS.rating.googleReviews + BUSINESS.rating.booksyReviews,
+    bestRating: 5,
+  },
+  hasMap: BUSINESS.google,
+  potentialAction: {
+    "@type": "ReserveAction",
+    target: { "@type": "EntryPoint", urlTemplate: BUSINESS.booking },
+    name: "Reservar cita",
+  },
+};
+---
+
+<!doctype html>
+<html lang="es" class="bg-ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#050505" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={BUSINESS.name} />
+    <meta name="geo.region" content="ES-MD" />
+    <meta name="geo.placename" content="Madrid" />
+    <meta name="geo.position" content={`${primary.lat};${primary.lng}`} />
+    <meta name="ICBM" content={`${primary.lat}, ${primary.lng}`} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/logo.jpeg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+
+    <meta property="og:type" content="business.business" />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="business:contact_data:street_address" content={primary.street} />
+    <meta property="business:contact_data:locality" content={primary.city} />
+    <meta property="business:contact_data:postal_code" content={primary.zip} />
+    <meta property="business:contact_data:country_name" content="Spain" />
+    <meta property="business:contact_data:phone_number" content={BUSINESS.phone.display} />
+    <meta property="place:location:latitude" content={String(primary.lat)} />
+    <meta property="place:location:longitude" content={String(primary.lng)} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site).toString()} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-ink text-bone antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-champagne focus:text-ink focus:px-4 focus:py-2"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+
+    <script>
+      const reveal = (el: Element) => el.classList.add("is-visible");
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              reveal(e.target);
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0, rootMargin: "0px 0px -80px 0px" }
+      );
+      const items = document.querySelectorAll<HTMLElement>(".fade-up, .reveal-mask");
+      items.forEach((el) => io.observe(el));
+
+      // Above-the-fold elements reveal immediately on load
+      requestAnimationFrame(() => {
+        const vh = window.innerHeight;
+        items.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh) reveal(el);
+        });
+      });
+
+      // Safety net: anything that has been scrolled past should always be revealed
+      const safetyReveal = () => {
+        items.forEach((el) => {
+          if (el.classList.contains("is-visible")) return;
+          const r = el.getBoundingClientRect();
+          if (r.bottom < 0) reveal(el);
+        });
+      };
+      window.addEventListener("scroll", safetyReveal, { passive: true });
+
+      // Magnetic buttons
+      document.querySelectorAll<HTMLElement>(".magnetic-btn").forEach((btn) => {
+        btn.addEventListener("pointermove", (ev) => {
+          const r = btn.getBoundingClientRect();
+          const x = ((ev.clientX - r.left) / r.width) * 100;
+          const y = ((ev.clientY - r.top) / r.height) * 100;
+          btn.style.setProperty("--mx", x + "%");
+          btn.style.setProperty("--my", y + "%");
+          const dx = (ev.clientX - (r.left + r.width / 2)) * 0.12;
+          const dy = (ev.clientY - (r.top + r.height / 2)) * 0.12;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener("pointerleave", () => {
+          btn.style.transform = "";
+        });
+      });
+
+      // Mood / colour transitions on section entry
+      const moodObs = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              const mood = (e.target as HTMLElement).dataset.mood;
+              if (mood) document.body.style.backgroundColor = mood;
+            }
+          }
+        },
+        { threshold: 0.55 }
+      );
+      document.querySelectorAll("section[data-mood]").forEach((s) => moodObs.observe(s));
+    </script>
+  </body>
+</html>

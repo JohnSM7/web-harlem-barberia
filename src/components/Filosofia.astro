@@ -1,0 +1,71 @@
+---
+import { PRINCIPLES, BUSINESS } from "../data/business";
+---
+
+<section
+  id="filosofia"
+  data-mood="#0d0d0d"
+  class="relative py-24 md:py-36 overflow-hidden"
+>
+  <div class="container-fluid relative">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+      <!-- Sticky title -->
+      <div class="md:col-span-5 md:sticky md:top-32 self-start">
+        <span class="text-[11px] uppercase tracking-[0.4em] text-champagne">
+          / 01 — Filosofía
+        </span>
+        <h2
+          class="reveal-mask text-display text-5xl md:text-6xl lg:text-7xl mt-5 leading-[0.95]"
+        >
+          El oficio
+          <br />
+          <span class="italic font-normal text-champagne">no se improvisa.</span>
+        </h2>
+        <p class="mt-6 text-silver max-w-md leading-relaxed">
+          {BUSINESS.shortName} nació en {BUSINESS.founded} con una obsesión: devolverle
+          a la barbería el tiempo, el rito y el respeto que se merece. Cada cliente, una historia. Cada cabeza, un proyecto.
+        </p>
+
+        <a
+          href="#servicios"
+          class="mt-8 inline-flex items-center gap-2 text-bone group"
+        >
+          <span class="border-b border-champagne/60 pb-0.5 group-hover:border-bone transition">
+            Conoce nuestros servicios
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- Principles grid -->
+      <ol class="md:col-span-7 space-y-px">
+        {
+          PRINCIPLES.map((p, idx) => (
+            <li
+              class="fade-up group relative border-t border-white/10 last:border-b py-8 md:py-10"
+              style={`--reveal-delay: ${idx * 100}ms;`}
+            >
+              <div class="grid grid-cols-[auto_1fr] gap-6 md:gap-10 items-start">
+                <span class="text-condensed text-3xl md:text-4xl text-steel group-hover:text-champagne transition-colors">
+                  {p.n}
+                </span>
+                <div>
+                  <h3 class="text-display text-2xl md:text-3xl text-bone">
+                    {p.title}
+                  </h3>
+                  <p class="mt-3 text-silver leading-relaxed max-w-xl">
+                    {p.body}
+                  </p>
+                </div>
+              </div>
+              <div
+                class="pointer-events-none absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity"
+                style="background: linear-gradient(90deg, rgba(201,168,106,0.05), transparent 60%);"
+              />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

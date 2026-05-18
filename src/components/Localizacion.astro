@@ -1,0 +1,353 @@
+---
+import { BUSINESS } from "../data/business";
+const primary = BUSINESS.locations.find((l) => l.isPrimary)!;
+const secondary = BUSINESS.locations.find((l) => !l.isPrimary)!;
+---
+
+<section
+  id="localizacion"
+  data-mood="#050505"
+  class="relative py-24 md:py-36 overflow-hidden"
+>
+  <div class="container-fluid mb-12 md:mb-16">
+    <header
+      class="flex flex-col md:flex-row md:items-end justify-between gap-6"
+    >
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.4em] text-champagne">
+          / 06 — Encuéntranos
+        </span>
+        <h2
+          class="reveal-mask text-display text-5xl md:text-7xl mt-5 leading-[0.92]"
+        >
+          Dos casas,
+          <br />
+          <span class="silver-gradient">un mismo oficio.</span>
+        </h2>
+      </div>
+      <p class="text-silver max-w-md">
+        Dos locales en zonas premium de Madrid. Reserva online en cualquiera de los dos.
+      </p>
+    </header>
+  </div>
+
+  <div class="container-fluid">
+    <div class="grid lg:grid-cols-12 gap-4 md:gap-6">
+      <!-- Map -->
+      <div
+        class="lg:col-span-8 relative overflow-hidden rounded-sm border border-white/10 bg-onyx min-h-[420px] md:min-h-[560px] order-2 lg:order-1"
+      >
+        <div id="harlem-map" class="absolute inset-0 z-0"></div>
+
+        <!-- Map controls overlay -->
+        <div class="absolute top-4 left-4 z-10 flex flex-col gap-2 max-w-[80%]">
+          <div
+            class="bg-ink/80 backdrop-blur border border-champagne/30 rounded-sm px-3 py-2 text-[10px] uppercase tracking-[0.3em] text-bone inline-flex items-center gap-2 w-fit"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Mapa interactivo · OpenStreetMap
+          </div>
+        </div>
+        <div class="absolute bottom-4 right-4 z-10 flex gap-2">
+          <button
+            type="button"
+            data-loc="brasil"
+            class="loc-btn bg-ink/80 backdrop-blur border border-white/20 hover:border-champagne text-xs uppercase tracking-[0.2em] text-bone px-4 py-2 rounded-sm transition-colors"
+          >
+            Cuzco
+          </button>
+          <button
+            type="button"
+            data-loc="narvaez"
+            class="loc-btn bg-ink/80 backdrop-blur border border-white/20 hover:border-champagne text-xs uppercase tracking-[0.2em] text-bone px-4 py-2 rounded-sm transition-colors"
+          >
+            Goya
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-4 space-y-3 md:space-y-4 order-1 lg:order-2">
+        {
+          BUSINESS.locations.map((loc, idx) => (
+            <article
+              data-loc-card={loc.id}
+              tabindex="0"
+              role="button"
+              aria-label={`Ver ${loc.name} en el mapa`}
+              class="loc-card fade-up relative bg-graphite border border-white/10 rounded-sm p-6 md:p-7 hover:border-champagne/40 focus-visible:border-champagne focus-visible:outline-none cursor-pointer transition-colors"
+              style={`--reveal-delay: ${idx * 100}ms;`}
+            >
+              <div class="flex items-start justify-between">
+                <span class="text-[10px] uppercase tracking-[0.3em] text-champagne">
+                  {loc.isPrimary ? "Sede principal" : "Sucursal"}
+                </span>
+                <span class="text-[10px] uppercase tracking-[0.3em] text-steel">
+                  {loc.metro}
+                </span>
+              </div>
+              <h3 class="text-display text-3xl text-bone mt-3 leading-tight flex items-center gap-3">
+                {loc.name}
+                <span class="text-champagne text-base opacity-60 group-hover:opacity-100 transition-opacity" aria-hidden="true">→</span>
+              </h3>
+              <address class="not-italic text-silver mt-3 text-sm leading-relaxed">
+                {loc.street}
+                <br />
+                {loc.zip} · {loc.city}, {loc.neighborhood}
+              </address>
+
+              <dl class="mt-5 pt-5 border-t border-white/10 grid grid-cols-2 gap-3 text-[11px] uppercase tracking-wider text-silver">
+                <div>
+                  <dt class="text-steel">L–V</dt>
+                  <dd class="text-bone mt-1">09:30 – 20:30</dd>
+                </div>
+                <div>
+                  <dt class="text-steel">Sábado</dt>
+                  <dd class="text-bone mt-1">09:30 – 16:00</dd>
+                </div>
+              </dl>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}`}
+                  target="_blank"
+                  rel="noopener"
+                  class="text-[10px] uppercase tracking-[0.2em] inline-flex items-center gap-1 border border-white/20 hover:border-champagne text-bone px-3 py-1.5 rounded-full transition-colors"
+                >
+                  Cómo llegar →
+                </a>
+                <a
+                  href={BUSINESS.phone.href}
+                  class="text-[10px] uppercase tracking-[0.2em] inline-flex items-center gap-1 border border-white/20 hover:border-champagne text-bone px-3 py-1.5 rounded-full transition-colors"
+                >
+                  Llamar
+                </a>
+              </div>
+            </article>
+          ))
+        }
+
+        <div class="bg-asphalt border border-champagne/30 rounded-sm p-6">
+          <div class="text-[10px] uppercase tracking-[0.3em] text-champagne">
+            Reservar
+          </div>
+          <p class="text-bone text-sm mt-2 leading-relaxed">
+            Asegura tu hora en menos de 30 segundos. Pago en local, cancelación gratuita.
+          </p>
+          <a
+            href={BUSINESS.booking}
+            target="_blank"
+            rel="noopener"
+            class="magnetic-btn mt-4 inline-flex items-center gap-2 bg-bone text-ink font-semibold rounded-full px-5 py-3 text-xs uppercase tracking-[0.15em] hover:bg-champagne transition-colors"
+          >
+            Reservar en Booksy
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import L from "leaflet";
+
+  type Loc = {
+    id: string;
+    name: string;
+    street: string;
+    lat: number;
+    lng: number;
+    metro: string;
+    booking: string;
+  };
+
+  const data = window.__HARLEM_MAP__ as { locations: Loc[]; booking: string };
+
+  const init = () => {
+    const el = document.getElementById("harlem-map") as HTMLDivElement | null;
+    if (!el) return;
+
+    const main = data.locations.find((l) => l.id === "brasil")!;
+    const map = L.map(el, {
+      zoomControl: false,
+      scrollWheelZoom: false,
+      attributionControl: true,
+    }).setView([main.lat, main.lng], 14);
+    L.control.zoom({ position: "bottomleft" }).addTo(map);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    const buildIcon = (label: string) =>
+      L.divIcon({
+        className: "harlem-pin",
+        html: `
+          <div class="pin-wrap">
+            <div class="pin-pulse"></div>
+            <div class="pin-core">
+              <span class="pin-mark">H</span>
+            </div>
+            <span class="pin-label">${label}</span>
+          </div>
+        `,
+        iconSize: [40, 56],
+        iconAnchor: [20, 56],
+      });
+
+    const markers = new Map<string, L.Marker>();
+    data.locations.forEach((loc) => {
+      const m = L.marker([loc.lat, loc.lng], { icon: buildIcon(loc.name) }).addTo(map);
+      m.bindPopup(
+        `<div style="padding:4px 2px;min-width:200px;">
+           <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#c9a86a;margin-bottom:6px;">${loc.metro}</div>
+           <div style="font-family:'Playfair Display',serif;font-size:20px;color:#f4f1ea;line-height:1.1;">${loc.name}</div>
+           <div style="font-size:12px;color:#b8b8b8;margin-top:6px;">${loc.street}</div>
+           <a href="${data.booking}" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#c9a86a;border-bottom:1px solid currentColor;padding-bottom:2px;">Reservar &rarr;</a>
+         </div>`,
+        { closeButton: false }
+      );
+      markers.set(loc.id, m);
+    });
+
+    const focusLocation = (id: string) => {
+      const loc = data.locations.find((l) => l.id === id);
+      const marker = markers.get(id);
+      if (!loc || !marker) return;
+      // Highlight the active card visually
+      document.querySelectorAll<HTMLElement>("[data-loc-card]").forEach((c) => {
+        c.classList.toggle("is-active", c.dataset.locCard === id);
+      });
+      // Fly to it, then open its popup
+      map.flyTo([loc.lat, loc.lng], 16, { duration: 1.4 });
+      setTimeout(() => marker.openPopup(), 1300);
+      // Scroll the map into view on small screens so the user sees the action
+      const mapEl = document.getElementById("harlem-map");
+      if (mapEl && window.matchMedia("(max-width: 1023px)").matches) {
+        mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
+    document.querySelectorAll<HTMLButtonElement>(".loc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.loc) focusLocation(btn.dataset.loc);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-loc-card]").forEach((card) => {
+      const id = card.dataset.locCard;
+      if (!id) return;
+      card.addEventListener("click", (e) => {
+        // Don't intercept clicks on inner links (Cómo llegar, Llamar)
+        if ((e.target as HTMLElement).closest("a")) return;
+        focusLocation(id);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          focusLocation(id);
+        }
+      });
+    });
+
+    // Defer scrollWheelZoom until user clicks inside
+    el.addEventListener(
+      "click",
+      () => map.scrollWheelZoom.enable(),
+      { once: true }
+    );
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>
+
+<script
+  is:inline
+  define:vars={{ locs: BUSINESS.locations, booking: BUSINESS.booking }}
+>
+  window.__HARLEM_MAP__ = { locations: locs, booking: booking };
+</script>
+
+<style is:global>
+  .loc-card.is-active {
+    border-color: rgba(201, 168, 106, 0.7);
+    background: linear-gradient(180deg, rgba(201, 168, 106, 0.06), transparent 80%), var(--color-graphite);
+  }
+  .harlem-pin {
+    background: transparent !important;
+    border: 0 !important;
+  }
+  .harlem-pin .pin-wrap {
+    position: relative;
+    width: 40px;
+    height: 56px;
+  }
+  .harlem-pin .pin-core {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(-45deg);
+    width: 36px;
+    height: 36px;
+    border-radius: 50% 50% 50% 0;
+    background: linear-gradient(135deg, #f4f1ea 0%, #d4af37 60%, #8b6914 100%);
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.6),
+      0 0 0 2px rgba(5, 5, 5, 0.9),
+      0 0 0 3px rgba(201, 168, 106, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .harlem-pin .pin-mark {
+    transform: rotate(45deg);
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: #050505;
+    line-height: 1;
+  }
+  .harlem-pin .pin-pulse {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.45);
+    animation: harlem-pulse 1.8s ease-out infinite;
+  }
+  .harlem-pin .pin-label {
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 5, 5, 0.9);
+    color: #f4f1ea;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+    border: 1px solid rgba(201, 168, 106, 0.4);
+  }
+  @keyframes harlem-pulse {
+    0% {
+      transform: translateX(-50%) scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: translateX(-50%) scale(2.4);
+      opacity: 0;
+    }
+  }
+</style>
